@@ -6,9 +6,24 @@ import { getPhotos } from "./photos";
 export const dynamic = "force-dynamic";
 
 const projects = [
-  { name: "Nexmesh", type: "Connectivity · IoT", copy: "A LoRa mesh platform for resilient messaging and distress signals when ordinary mobile networks are unavailable.", index: "01" },
-  { name: "FUTB SmartCampus", type: "Civic tech · Education", copy: "An intelligent university management concept designed around the real rhythms of student and campus life.", index: "02" },
-  { name: "Manex Technologies", type: "Company · Innovation", copy: "The home for practical experiments across cybersecurity, embedded systems, automation and digital products.", index: "03" },
+  {
+    name: "Musmi‘",
+    type: "Quran learning · On-device speech recognition",
+    copy: "An offline-capable Quran recitation and memorization companion with verse recognition, review, and a Musabaqah competition simulator.",
+    href: "https://github.com/manex-tech/musmi",
+  },
+  {
+    name: "Tapproved",
+    type: "ESP32 · NEAR Testnet",
+    copy: "A hardware-backed spending approval prototype for AI agents. Routine payments follow spending limits, while higher-value requests require a physical button press.",
+    href: "https://github.com/manex-tech/tapproved",
+  },
+  {
+    name: "NEAR Tap",
+    type: "IoT · Proof of presence",
+    copy: "An ESP32 attendance prototype that turns physical check-ins into records an operator can publish and verify on NEAR Testnet.",
+    href: "https://github.com/manex-tech/near-tap",
+  },
 ];
 
 const chapters = [
@@ -28,7 +43,7 @@ const permanentPhotos = [
 ];
 
 const experience = [
-  { period: "Sep 2026 — Present", role: "Cybersecurity / IT Intern", organisation: "Defence Industries Corporation of Nigeria (DICON)", location: "Kaduna, Nigeria", copy: "Developing practical experience within a technology environment while connecting academic cybersecurity knowledge with the operations of a major Nigerian industrial institution." },
+  { period: "Sep 2026 – 14 Dec 2026", role: "Cybersecurity / IT Intern", organisation: "Defence Industries Corporation of Nigeria (DICON)", location: "Kaduna, Nigeria", copy: "Developing practical experience within a technology environment while connecting academic cybersecurity knowledge with the operations of a major Nigerian industrial institution." },
   { period: "Oct 2024 — Present", role: "Assistant Cashier", organisation: "Karamah LPG Plant", location: "Ungwan Mu’azu, Kaduna", copy: "Supports payments and receipts, daily account records, customer service, and stock and sales reconciliation in an active LPG retail environment." },
   { period: "2026", role: "Technical Lead", organisation: "FUTB TechFest 2.0", location: "Federal University of Technology, Babura", copy: "Contributed technical leadership to the planning and delivery of the university technology festival and its hackathon activities." },
 ];
@@ -41,7 +56,7 @@ const opportunities = ["Cybersecurity internships", "IT internships", "Startup c
 
 export default async function Home() {
   const photos = await getPhotos();
-  const jsonLd = { "@context": "https://schema.org", "@type": "Person", name: "Muhammad Aliyu Tukur", alternateName: "Manex", email: "mailto:manextech0@gmail.com", jobTitle: "Founder, Cybersecurity Student and Technology Builder", worksFor: [{ "@type": "Organization", name: "Manex Technologies" }, { "@type": "Organization", name: "Karamah LPG Plant" }], affiliation: [{ "@type": "Organization", name: "Defence Industries Corporation of Nigeria" }, { "@type": "CollegeOrUniversity", name: "Federal University of Technology, Babura" }], alumniOf: { "@type": "CollegeOrUniversity", name: "Federal University of Technology, Babura" }, knowsAbout: ["Cybersecurity", "Computer Networking", "Python", "Java", "Web Development", "Internet of Things", "ESP32", "Startups", "Photography"], knowsLanguage: ["English", "Hausa", "Arabic", "Korean"], nationality: { "@type": "Country", name: "Nigeria" }, sameAs: ["https://x.com/manextech", "https://github.com/ManexTech0", "https://t.me/ManexTech"] };
+  const jsonLd = { "@context": "https://schema.org", "@type": "Person", name: "Muhammad Aliyu Tukur", alternateName: "Manex", email: "mailto:manextech0@gmail.com", jobTitle: "Founder, Cybersecurity Student and Technology Builder", worksFor: [{ "@type": "Organization", name: "Manex Technologies" }, { "@type": "Organization", name: "Karamah LPG Plant" }], affiliation: [{ "@type": "Organization", name: "Defence Industries Corporation of Nigeria" }, { "@type": "CollegeOrUniversity", name: "Federal University of Technology, Babura" }], alumniOf: { "@type": "CollegeOrUniversity", name: "Federal University of Technology, Babura" }, knowsAbout: ["Cybersecurity", "Computer Networking", "Python", "Java", "Web Development", "Internet of Things", "ESP32", "Startups", "Photography"], knowsLanguage: ["English", "Hausa", "Arabic", "Korean"], nationality: { "@type": "Country", name: "Nigeria" }, sameAs: ["https://x.com/manextech", "https://github.com/manex-tech", "https://t.me/ManexTech"] };
 
   return (
     <main>
@@ -74,7 +89,7 @@ export default async function Home() {
         <div className="factsLead"><h2>Learning across<br/><em>classrooms and real life.</em></h2><p>Born and raised in Kaduna, Manex began exploring technology before university and remains largely self-taught beyond formal lectures.</p></div>
         <div className="factGrid">
           <article><GraduationCap/><span>Education</span><h3>B.Sc. Cybersecurity</h3><p>300 level · School of Computing<br/>Federal University of Technology, Babura<br/>2025 — expected 2028</p></article>
-          <article><BriefcaseBusiness/><span>Current status</span><h3>Student, founder & builder</h3><p>Founder and CEO of Manex Technologies, technology content creator, startup builder, employee and intern.</p></article>
+          <article><BriefcaseBusiness/><span>Current status</span><h3>Student, founder & builder</h3><p>Founder and CEO of Manex Technologies, technology content creator, startup builder and employee.</p></article>
           <article><Sparkles/><span>Motivation</span><h3>Useful technology</h3><p>Driven by curiosity, real Nigerian problems, company building and the ambition to create meaningful jobs and opportunities.</p></article>
         </div>
         <div className="valuesLine"><span>Faith & integrity</span><span>Continuous learning</span><span>Creativity & independence</span><span>Photography & videography</span></div>
@@ -91,8 +106,21 @@ export default async function Home() {
       </div></section>
       <section id="work" className="work section"><div className="shell">
         <div className="sectionTag light"><span>05</span> Selected work</div>
-        <div className="workHeading"><h2>Ideas with<br /><em>real-world weight.</em></h2><p>Projects across communication, education, security and everyday infrastructure.</p></div>
-        <div className="projectList">{projects.map((project) => <article className="project" key={project.name}><span className="projectIndex">{project.index}</span><div><p className="projectType">{project.type}</p><h3>{project.name}</h3><p className="projectCopy">{project.copy}</p></div><ArrowUpRight className="projectArrow" size={30} /></article>)}</div>
+        <div className="workHeading"><h2>Selected <em>projects.</em></h2><p>Projects in Quran learning, hardware-backed approvals and verifiable attendance.</p></div>
+        <div className="projectList">
+          {projects.map((project) => (
+            <article className="project" key={project.name}>
+              <a href={project.href} className="projectLink">
+                <div>
+                  <p className="projectType">{project.type}</p>
+                  <h3>{project.name}</h3>
+                  <p className="projectCopy">{project.copy}</p>
+                </div>
+                <ArrowUpRight className="projectArrow" size={24} aria-hidden="true" />
+              </a>
+            </article>
+          ))}
+        </div>
       </div></section>
       <section id="journal" className="journal shell section">
         <div className="sectionTag"><span>06</span> Photo journal</div>
@@ -104,7 +132,7 @@ export default async function Home() {
       <section className="contactDirectory shell section"><div className="sectionTag"><span>07</span> Connect</div><div className="contactGrid">
         <a href="mailto:manextech0@gmail.com"><span>Email</span><strong>manextech0@gmail.com</strong><ArrowUpRight /></a>
         <a href="https://x.com/manextech" target="_blank" rel="me noreferrer"><span>X / Twitter</span><strong>@manextech</strong><ArrowUpRight /></a>
-        <a href="https://github.com/ManexTech0" target="_blank" rel="me noreferrer"><span>GitHub</span><strong>@ManexTech0</strong><ArrowUpRight /></a>
+        <a href="https://github.com/manex-tech" target="_blank" rel="me noreferrer"><span>GitHub</span><strong>@manex-tech</strong><ArrowUpRight /></a>
         <a href="https://t.me/ManexTech" target="_blank" rel="me noreferrer"><span>Telegram</span><strong>@ManexTech</strong><ArrowUpRight /></a>
         <a href="https://wa.me/2348138206195" target="_blank" rel="noreferrer"><span>WhatsApp / Call</span><strong>+234 813 820 6195</strong><ArrowUpRight /></a>
         <a href="https://discord.com/users/manextech" target="_blank" rel="me noreferrer"><span>Discord</span><strong>@manextech · @tryrekall</strong><ArrowUpRight /></a>
